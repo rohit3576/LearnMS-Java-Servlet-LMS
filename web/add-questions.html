@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add Questions | LMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4e73df;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1cc88a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #17a673;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #4e73df;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Add MCQ Question</h2>
+
+    <form action="AddQuestionServlet" method="post">
+
+        <!-- Test ID (temporary manual input) -->
+        <input type="number" name="testId" placeholder="Test ID" required>
+
+        <textarea name="question" placeholder="Enter question" required></textarea>
+
+        <input type="text" name="optionA" placeholder="Option A" required>
+        <input type="text" name="optionB" placeholder="Option B" required>
+        <input type="text" name="optionC" placeholder="Option C" required>
+        <input type="text" name="optionD" placeholder="Option D" required>
+
+        <select name="correctOption" required>
+            <option value="">Correct Option</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+        </select>
+
+        <button type="submit">Add Question</button>
+    </form>
+
+    <a href="teacher-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

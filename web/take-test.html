@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Take Test | LMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #4e73df;
+        }
+        .timer {
+            text-align: center;
+            font-size: 20px;
+            color: red;
+            margin-bottom: 20px;
+        }
+        .question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #1cc88a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Online Test</h2>
+<div class="timer" id="timer">Loading...</div>
+
+<form id="testForm">
+    <input type="hidden" name="testId" id="testId">
+    <div id="questions"></div>
+    <button type="submit">Submit Test</button>
+</form>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const testId = params.get("testId");
+    document.getElementById("testId").value = testId;
+
+    fetch("TakeTestServlet?testId=" + testId)
+        .then(res => res.json())
+        .then(data => {
+            let qHtml = "";
+            let timeLeft = data.duration * 60;
+
+            data.questions.forEach((q, index) => {
+                qHtml += `
+                    <div class="question">
+                        <p><b>Q${index + 1}.</b> ${q.question}</p>
+                        <label><input type="radio" name="q${q.id}" value="A"> ${q.a}</label><br>
+                        <label><input type="radio" name="q${q.id}" value="B"> ${q.b}</label><br>
+                        <label><input type="radio" name="q${q.id}" value="C"> ${q.c}</label><br>
+                        <label><input type="radio" name="q${q.id}" value="D"> ${q.d}</label>
+                    </div>
+                `;
+            });
+
+            document.getElementById("questions").innerHTML = qHtml;
+
+            // ⏱ Timer
+            const timer = setInterval(() => {
+                let min = Math.floor(timeLeft / 60);
+                let sec = timeLeft % 60;
+                document.getElementById("timer").innerText =
+                    `Time Left: ${min}:${sec < 10 ? "0" : ""}${sec}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById("testForm").submit();
+                }
+                timeLeft--;
+            }, 1000);
+        });
+
+    document.getElementById("testForm").onsubmit = function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        fetch("SubmitTestServlet", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Your Score: " + data.score);
+            window.location.href = "student-dashboard.html";
+        });
+    };
+</script>
+
+</body>
+</html>
